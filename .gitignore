@@ -6,4 +6,6 @@ settings.json
 
 ex.txt
 input.txt
+expass.txt
+exfail.txt
 .env
