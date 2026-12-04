@@ -1,4 +1,6 @@
-import textwrap
+import time
+
+startTime = time.time()
 
 FILENAME = "2026/04/input.txt"
 with open(FILENAME, encoding="UTF8") as f:
@@ -21,7 +23,7 @@ for instructionLength in range(1900, barcodeLength+1):
         barcode += "?"
 
     # Break barcode down into segments that the instruction will repeat over
-    barcode_segments = textwrap.wrap(barcode, instructionLength)
+    barcode_segments = [ barcode[i:i + instructionLength] for i in range(0, len(barcode), instructionLength)]
     possible_instruction = ["?"]*instructionLength
     
     # Is it impossible to fit this instruction over these segments?
@@ -37,4 +39,5 @@ for instructionLength in range(1900, barcodeLength+1):
     # If this instruction works (segments don't have differing colors at the same index), we are done
     if not missionImpossible:
         print(f"Sum of shortest possible instructions is {instructionLength}")
+        print(f"Completed in {round(time.time()-startTime,2)} seconds")
         break
